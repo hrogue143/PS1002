@@ -12,7 +12,6 @@
   const certificate = 203685;
   let startedQuizHere = false;
 
-
   let pendingControls;
   let updateHotspots;
   const regionNames = {
@@ -94,6 +93,15 @@
   document.addEventListener("propertyChange", event => {
     if (event.cpName !== "CPSlideEnter") return;
     const slide = event.cpData;
+    const progress = document.getElementById("playbarSliderThumb");
+    if (progress) {
+      const position = "Slide " + slide.slideNumber + " of " + window.cpInfoSlideCount;
+      progress.setAttribute("aria-label", "Course progress");
+      progress.setAttribute("aria-valuetext", position);
+      progress.setAttribute("aria-valuemin", "1");
+      progress.setAttribute("aria-valuemax", window.cpInfoSlideCount);
+      progress.setAttribute("aria-valuenow", slide.slideNumber);
+    }
     prepareQuestion(slide);
     const quiz = cp.movie.playbackController.GetQuizController();
     const passed = (slide.id === results || slide.id === certificate) && earned(quiz);

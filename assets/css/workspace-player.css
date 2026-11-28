@@ -8,3 +8,17 @@ body.quiz-retry [id^="si23019"], body.quiz-retry [id^="re-si23019"],
 body.quiz-retry [id^="si23032"], body.quiz-retry [id^="re-si23032"] { display: none !important; }
 
 .workspace-hotspot:focus-visible { outline: 4px solid #005bb5; outline-offset: 2px; box-shadow: 0 0 0 2px white; }
+
+#workspace-diagram-activity { position: absolute; inset: 0; z-index: 20; }
+#workspace-diagram-activity button { position: absolute; margin: 0; box-sizing: border-box; font-family: Arial, sans-serif; cursor: pointer; }
+#workspace-diagram-activity button:focus-visible { outline: 3px solid #ffc44c; outline-offset: 1px; }
+#workspace-diagram-activity .diagram-label { background: #153763; color: white; border: 1px solid #a9c3de; border-radius: 4px; font-size: 13px; font-weight: bold; line-height: 1; padding: 0 2px; cursor: grab; }
+#workspace-diagram-activity .diagram-label[aria-pressed="true"] { color: #122c49; background: #ffdb83; outline: 2px solid #8d5900; }
+#workspace-diagram-activity .diagram-label { touch-action: none; user-select: none; }
+#workspace-diagram-activity .diagram-label.dragging { z-index: 1; cursor: grabbing; }
+#workspace-diagram-activity .diagram-slot { background: transparent; border: 0; border-radius: 6px; }
+#workspace-diagram-activity .diagram-action { left: 913px; width: 91px; height: 32px; border: 1px solid #9caec4; border-radius: 4px; background: white; color: #123558; font-weight: bold; font-size: 15px; }
+#workspace-diagram-activity .review { top: 490px; }
+#workspace-diagram-activity .reset { top: 530px; }
+#workspace-diagram-activity .submit { top: 570px; color: white; background: #153763; }
+#workspace-diagram-activity .diagram-feedback { position: absolute; left: 110px; right: 105px; bottom: 1px; margin: 0; color: #153763; background: white; font: bold 14px/22px Arial,sans-serif; text-align: center; }
