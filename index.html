@@ -1,166 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta name='viewport' content='initial-scale = 1, minimum-scale = 1, maximum-scale = 1'/>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta http-equiv="x-ua-compatible" content="IE=10">
-<title>Introduction to the Adobe Photoshop Workspace</title>
-<style type="text/css">#initialLoading{background:url(assets/htmlimages/loader.gif) no-repeat center center;background-color:#ffffff;position:absolute;margin:auto;top:0;left:0;right:0;bottom:0;z-index:10010;}</style>
-
-"
-"
-
-<script>
-
-var deviceReady = false;
-var initCalled = false ;
-var initialized = false;
-
-function onBodyLoad()
-{
-	if(typeof window.device === 'undefined')
-	{
-		document.addEventListener("deviceready", onDeviceReady, false);
-	}
-	else
-	{
-		onDeviceReady();
-	}
-}
-function isLivePreview()
-{
-	return  ( window.location.pathname.indexOf("\/livepreview") === 0 );
-}
-
-function onDeviceReady()
-{
-	deviceReady = true ;
-	if(initCalled === true)
-		initializeCP();
-}
-
-function isLivePreviewDirty()
-{
-	var reqUrl = window.location.protocol + "//" + window.location.host + "/livepreview/isLivePreviewDirty?folder=" + cp.previewFolder;
-	var request = new XMLHttpRequest();
-	request.open('GET', reqUrl);
-	request.responseType = 'text';
-	request.onload = function()
-	{
-  		var response = JSON.parse(request.response);
-		  if(response.isDirty == false)
-		  {
-			return;
-		  }
-  		window.location.href = window.location.protocol + "//" + window.location.host + "/livepreview/" + response.folder + "/index.html";
-	};
-	request.send();
-}
-
-function initializeCP()
-{
-	if(initialized)
-		return;
-	initCalled = true ;
-	if(cp.pg && deviceReady === false)
-		return;
-
-	function cpInit()
-	{
-		document.body.innerHTML = " <div class='cpMainContainer' id='cpDocument' style='left: 0px; top:0px;' >	<div id='main_container' style='top:0px;position:absolute;width:100%;height:100%;'>	<div id='projectBorder' style='top:0px;left:0px;width:100%;height:100%;position:absolute;display:block'></div>	<div class='shadow' id='project_container' style='left: 0px; top:0px;width:100%;height:100%;position:absolute;overflow:hidden;' >	<div id='project' class='cp-movie' style='width:100% ;height:100%;overflow:hidden;'>		<div id='project_main' class='cp-timeline cp-main'>			<div id='div_Slide' onclick='cp.handleClick(event)' style='top:0px; width:100% ;height:100% ;position:absolute;-webkit-tap-highlight-color: rgba(0,0,0,0);'></div>			<canvas id='slide_transition_canvas'></canvas>		</div>		<div id='autoplayDiv' style='display:block;text-align:center;position:absolute;left:0px;top:0px;'>			<img id='autoplayImage' src='' style='position:absolute;display:block;vertical-align:middle;'/>			<div id='playImage' tabindex='9999' role='button' aria-label='play' onkeydown='cp.CPPlayButtonHandle(event)' onClick='cp.movie.play()' style='position:absolute;display:block;vertical-align:middle;'></div>		</div>		<div id='cc' style='left:0px; position:absolute;visibility:hidden;pointer-events:none;' onclick='cp.handleCCClick(event)'>			<div id='ccText' style='left:0px;float:left;position:absolute;width:100%;height:100%;'>			<p style='margin-left:8px;margin-right:8px;margin-top:2px;'>			</p>			</div>			<div id='ccClose' style='background-image:url(./assets/htmlimages/ccClose.png);right:10px; position:absolute;cursor:pointer;width:13px;height:11px;' onclick='cp.showHideCC()'>			</div>		</div>	</div>	<div id='toc' style='left:0px;position:absolute;-webkit-tap-highlight-color: rgba(0,0,0,0);'>	</div>	<div id='playbar' style='bottom:0px; position:fixed'>	</div>	<div id='gestureIcon' class='gestureIcon'>	</div>	<div id='gestureHint' class='gestureHintDiv'>		<div id='gImage' class='gesturesHint'></div>	</div>	<div id='pwdv' style='display:block;text-align:center;position:absolute;width:100%;height:100%;left:0px;top:0px'></div>	<div id='exdv' style='display:block;text-align:center;position:absolute;width:100%;height:100%;left:0px;top:0px'></div>	</div>	</div></div><div id='lightBoxBackgroundDiv' style='left: 0px; top:0px;position:fixed;z-index:100;width:100%;height:100%;display:none;overflow:auto;background: rgba(0, 0, 0, .9)' onclick='cp.hideLightBox()'>	<div id='lightBoxDiv' style='width:100%;height:100%;opacity:1;overflowY:scroll'>	</div></div><div id='imageStackBackgroundDiv' class='imageStack' style='left: 0px; top:0px; position:absolute;z-index:100;width:100%;height:100%;display:none;flex-direction:row;justify-content:space-between;align-items:stretch;background: rgba(200, 200, 200, .9)'>	<div id='prevImageDiv' class='imageStack' style='width:5%;height:100%;opacity:1;flex: 0 0 40px; align-self: stretch; order: 1;background:url(./assets/playbar/PlaybarIcons/Backward.png) no-repeat center;' onClick='cp.previousImageStackImage()' onmouseover='this.style.background=\'rgba(0, 0, 0, .4)\' onmouseout='this.style.background=\'rgba(200, 200, 200, .9)\'>	</div>	<div id='mainImageDiv' class='imageStack' style='width:90%;height:auto;opacity:1;flex: 1 1 auto; align-self: stretch; order: 2;'>	</div>	<div id='nextImageDiv' class='imageStack' style='width:5%;height:100%;opacity:1;flex: 0 0 40px; align-self: stretch; order: 3;background:url(./assets/playbar/PlaybarIcons/Forward.png) no-repeat center' onClick='cp.nextImageStackImage()' onmouseover='this.style.background=\'rgba(0, 0, 0, .4)\' onmouseout='this.style.background=\'rgba(200, 200, 200, .9)\''>	</div>	<div id='imageThumbnails' class='imageStack' style='width:auto;height:auto;opacity:1;display:none'>	</div>	<a class='boxclose' id='boxclose' style='position:absolute;right:0px;float:right;width:26px; height:26px;background:transparent url(http://tympanus.net/Tutorials/CSSOverlay/images/cancel.png) repeat top left;margin-top:30px;margin-right:30px;cursor:pointer;' onClick='cp.hideImageStack()'></a></div><div id='blockUserInteraction' class='blocker' style='width:100%;height:100%;'>	<table style='width:100%;height:100%;text-align:center;vertical-align:middle' id='loading' class='loadingBackground'>		<tr style='width:100%;height:100%;text-align:center;vertical-align:middle'>			<td style='width:100%;height:100%;text-align:center;vertical-align:middle'>				<image id='preloaderImage'></image>				<div id='loadingString' class='loadingString'>Loading...</div>			</td>		</tr>	</table></div> <div id='initialLoading'></div>";
-		cp.DoCPInit();
-		var lCpExit = window["DoCPExit"];
-		window["DoCPExit"] = function()
-		{
-			if(cp.UnloadActivties)
-				cp.UnloadActivties();
-			lCpExit();
-		};
-
-		if( window.CPYTAPINeeded )
-		{
-		  var tag = document.createElement('script');
-		  tag.src = "https://www.youtube.com/iframe_api";
-		  document.getElementsByTagName('head')[0].appendChild(tag);
-		}
-
-		if( window.CPVimeoAPINeeded )
-		{
-		  var tag = document.createElement('script');
-		  tag.src = "https://player.vimeo.com/api/player.js";
-		  document.getElementsByTagName('head')[0].appendChild(tag);
-		}		
-	}
-	
-	cpInit();
-	initialized = true;
-	if(isLivePreview() === true)
-	{	
-		cp.previewFolder = window.location.href.split("\/")[4];
-		setInterval(isLivePreviewDirty, 1000);
-	}
-}
-
-</script>
-
- </head>
-<body onload="onBodyLoad()">
-		<div id='initialLoading'></div>
-<script>
-		(function()
-		{
-			if(document.documentMode < 9)
-			{
-				document.body.innerHTML = "";
-				document.write("The content you are trying to view is not supported in the current Document Mode of Internet Explorer. Change the Document Mode to Internet Explorer 9 Standards and try to view the content again.<br>To change the Document Mode, press F12, click Document Mode: <current mode>, and then select Internet Explorer 9 Standards.");
-				return;
-			}
-			window.addEventListener("load",function() 
-			{
-				setTimeout(function() 
-				{					
-					var script = document.createElement('script');
-					script.type = 'text/javascript';
-					script.src = 'assets/js/CPXHRLoader.js';
-					script.defer = 'defer';
-					script.onload = function()
-					{
-						var lCSSLoaded = false;
-						var lJSLoaded = false;
-						function constructDIVs()
-						{
-							if(lCSSLoaded && lJSLoaded)
-							{
-								initializeCP();
-							}
-						}
-						cpXHRJSLoader.css('assets/css/CPLibraryAll.css',function() {
-							lCSSLoaded = true;
-							constructDIVs();
-						});
-						var lJSFiles = [  'assets/js/jquery-3.3.1.min.js','assets/js/CPM.js','assets/playbar/playbarScript.js' ];
-						cpXHRJSLoader.js(lJSFiles,function()
-						{
-							//console.log("js loaded");
-
-							var imagesJSONFiles = [ 'dr/imgmd.json' ];
-							cpXHRJSLoader.loadImagesJSON(imagesJSONFiles,function(imageToJSONPathMap){
-								cp.imageToJSONPathMap = imageToJSONPathMap;
-								var imageJSONFiles = [ 'dr/img1.json','dr/img10.json','dr/img2.json','dr/img3.json','dr/img4.json','dr/img5.json','dr/img6.json','dr/img7.json','dr/img8.json','dr/img9.json' ];
-								if(window.location.protocol.substr(0,4) == "file")
-									cpXHRJSLoader.preloadURLs(imageJSONFiles, constructDIVs);
-								lJSLoaded = true;
-								if(window.location.protocol.substr(0,4) != "file" || !imageJSONFiles.length)
-									constructDIVs();
-							});
-						});
-					}
-					document.getElementsByTagName('head')[0].appendChild(script);
-				},1);
-			},false);
-		})();
-		
-</script>
-<noscript style="text-align:center;font-size:24px;">Enable Javascript support in the browser.</noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Photoshop workspace, practice customizing panels, and earn a certificate by passing the 15-question quiz.">
+  <title>Introduction to the Adobe Photoshop Workspace</title>
+  <link rel="stylesheet" href="assets/css/course.css">
+  <script src="assets/js/course.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="lesson" aria-label="Photoshop course">
+      <div id="stage-scroll"><div id="stage-size">
+        <iframe id="player" src="player.html" title="Interactive Photoshop Workspace course" width="1024" height="672" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div></div>
+      <nav id="course-controls" aria-label="Course navigation" hidden>
+        <span id="slide-count" class="compact"></span>
+        <button class="compact" id="previous" type="button">Back</button>
+        <button class="compact" id="next" type="button">Next</button>
+        <button class="compact" id="size-toggle" type="button" aria-pressed="false">Enlarge slide</button>
+        <button id="matching-open" type="button" hidden>Match without dragging</button>
+      </nav>
+      <p id="notice" class="notice" role="status" hidden></p>
+    </section>
+    <section id="completion" hidden aria-labelledby="completion-title">
+      <div id="name-card" class="card">
+        <h1 id="completion-title">You passed the Photoshop Workspace quiz!</h1>
+        <p id="earned-score"></p>
+        <form id="name-form">
+          <label for="learner-name">Name on your certificate</label>
+          <input id="learner-name" name="learner" maxlength="80" required autocomplete="off">
+          <p class="hint">Your name stays in this tab. Print or save your certificate before closing it.</p>
+          <button class="primary" type="submit">Create certificate</button>
+        </form>
+      </div>
+      <figure id="certificate" hidden aria-label="Certificate of Completion">
+        <img src="assets/certificate.png" width="954" height="737" alt="Certificate of Completion awarded by Rachel N. Lagrange">
+        <figcaption>
+          <strong id="certificate-name"></strong>
+          <span id="certificate-course">Introduction to the Adobe Photoshop Workspace</span>
+          <span id="certificate-details"></span>
+        </figcaption>
+      </figure>
+      <div id="certificate-actions" class="actions" hidden>
+        <button class="primary" id="print-certificate" type="button">Print or save PDF</button>
+        <button id="edit-name" type="button">Edit name</button>
+        <a href="goodbye.html">Exit course</a>
+      </div>
+    </section>
+    <dialog id="matching" aria-labelledby="matching-title">
+      <form id="matching-form">
+        <h2 id="matching-title">Label the workspace components</h2>
+        <p>Choose the Photoshop term for each description. You can change a choice and check again.</p>
+        <div id="matching-rows"></div>
+        <p id="matching-feedback" role="status"></p>
+        <div class="actions">
+          <button class="primary" type="submit">Check labels</button>
+          <button id="matching-next" type="button" hidden>Continue lesson</button>
+          <button type="reset">Reset</button>
+          <button id="matching-close" type="button">Back to diagram</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript><p class="notice">Enable JavaScript to run the interactive Photoshop course.</p></noscript>
+  </main>
 </body>
 </html>

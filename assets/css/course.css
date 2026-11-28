@@ -1,0 +1,47 @@
+:root { color-scheme: light; font: 1rem/1.5 Arial, Helvetica, sans-serif; color: #172846; background: white; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; }
+button, .actions a { color: #18365b; background: #fff; border: 1px solid #9baabb; border-radius: .4rem; padding: .5rem .85rem; cursor: pointer; }
+button:disabled { color: #727984; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #176eb6; outline-offset: 2px; }
+button.primary { color: white; background: #133c6c; border-color: #133c6c; }
+#stage-scroll { width: 100%; overflow: auto; }
+#stage-size { position: relative; width: min(100%, 1024px); aspect-ratio: 1024 / 672; margin-inline: auto; overflow: hidden; }
+#player { display: block; width: 1024px; height: 672px; border: 0; transform-origin: top left; }
+#course-controls, .actions { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+#course-controls { padding: .4rem .5rem; }
+#course-controls .compact { display: none; }
+#course-controls:has(#matching-open[hidden]):not(.small) { display: none; }
+#course-controls.small .compact { display: inline-block; }
+#course-controls.small button { min-height: 44px; }
+#slide-count { color: #40526b; font-size: .88rem; }
+.notice, .card { max-width: 36rem; margin: 1rem auto; padding: 1rem; }
+#completion { padding: clamp(1rem, 4vw, 3rem) 1rem; }
+.card { border: 1px solid #c9d4df; border-radius: .65rem; padding: clamp(1.25rem, 4vw, 2.5rem); }
+h1, h2 { line-height: 1.17; margin: 0 0 1rem; color: #153e6d; }
+h1 { font-size: clamp(1.45rem, 4vw, 2.1rem); }
+label { display: block; font-weight: 600; }
+input, select { width: 100%; min-height: 44px; padding: .4rem .65rem; border: 1px solid #8194a7; border-radius: .35rem; color: #172846; background: white; }
+input { margin-top: .35rem; }
+.hint { color: #44556a; font-size: .94rem; }
+#certificate { position: relative; container-type: inline-size; max-width: 900px; margin: 0 auto .6rem; background: #fff; color: #082752; }
+#certificate img { display: block; width: 100%; height: auto; }
+#certificate figcaption > * { position: absolute; left: 16%; width: 68%; text-align: center; line-height: 1.1; }
+#certificate-name { bottom: 61%; font-size: 4.2cqw; overflow-wrap: anywhere; }
+#certificate-name.long { font-size: 3cqw; }
+#certificate-course { bottom: 48.5%; font-size: 2.6cqw; font-weight: bold; }
+#certificate-details { top: 54%; font-size: 1.9cqw; }
+dialog { width: min(42rem, calc(100% - 1.5rem)); max-height: 92dvh; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #8c9baa; border-radius: .65rem; color: inherit; }
+dialog::backdrop { background: rgb(13 27 45 / .65); }
+#matching-rows label { font-weight: 500; margin: 1rem 0; }
+#matching-rows select { margin-top: .3rem; }
+#matching-rows [aria-invalid="true"] { border: 2px solid #ae331f; }
+#matching-feedback { font-weight: 600; }
+@page { size: landscape; margin: .25in; }
+@media print {
+  html, body, main, #completion { margin: 0; padding: 0; }
+  body:has(#certificate:not([hidden])) #lesson, #name-card, #certificate-actions, dialog { display: none !important; }
+  #certificate { width: min(100%, 9.9in); max-width: none; margin: 0 auto; break-inside: avoid; }
+}

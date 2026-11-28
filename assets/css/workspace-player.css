@@ -1,0 +1,10 @@
+.cp-actualText[style*="Tahoma"] { font-family: Tahoma, Arial, sans-serif !important; }
+.cp-actualText[style*="Arial Black"] { font-family: "Arial Black", Arial, sans-serif !important; }
+.cp-actualText[style*="Arial regular"] { font-family: Arial, sans-serif !important; }
+#playImage:focus-visible { outline: 3px solid #1b70b7; outline-offset: 3px; }
+body.certificate-slide #project_main { visibility: hidden; }
+body.quiz-retry [id^="si23002"], body.quiz-retry [id^="re-si23002"],
+body.quiz-retry [id^="si23019"], body.quiz-retry [id^="re-si23019"],
+body.quiz-retry [id^="si23032"], body.quiz-retry [id^="re-si23032"] { display: none !important; }
+
+.workspace-hotspot:focus-visible { outline: 4px solid #005bb5; outline-offset: 2px; box-shadow: 0 0 0 2px white; }
